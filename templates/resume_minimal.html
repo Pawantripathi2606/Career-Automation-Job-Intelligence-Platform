@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>{{ full_name | default('Resume') }}</title>
+<style>
+    body {
+        /* FIX #10: Added 'Segoe UI' as offline fallback — Inter from Google Fonts
+           won't load in offline mode which is a core platform feature */
+        font-family: 'Helvetica Neue', 'Segoe UI', Arial, sans-serif;
+        color: #333; line-height: 1.6; font-size: 10pt;
+        max-width: 700px; margin: 0 auto; padding: 50px 40px;
+    }
+    h1 { font-size: 20pt; font-weight: 300; letter-spacing: 4px; text-transform: uppercase; margin-bottom: 5px; }
+    .contact { color: #888; font-size: 9pt; margin-bottom: 25px; }
+    .section { margin-bottom: 20px; }
+    .section-title { font-size: 9pt; font-weight: 600; text-transform: uppercase; letter-spacing: 3px; color: #888; margin-bottom: 8px; }
+    .item { margin-bottom: 12px; }
+    .item-title { font-weight: 600; }
+    .item-meta { color: #999; font-size: 9pt; }
+    ul { padding-left: 16px; }
+    li { margin-bottom: 2px; font-size: 9.5pt; }
+    hr { border: none; border-top: 1px solid #eee; margin: 15px 0; }
+</style>
+</head>
+<body>
+<h1>{{ full_name | default('Your Name') }}</h1>
+
+<!-- FIX #11: Explicitly reference contact fields instead of contact.values() | select -->
+<div class="contact">
+{% if contact %}
+    {% set parts = [] %}
+    {% if contact.email %}{% set _ = parts.append(contact.email) %}{% endif %}
+    {% if contact.phone %}{% set _ = parts.append(contact.phone) %}{% endif %}
+    {% if contact.location %}{% set _ = parts.append(contact.location) %}{% endif %}
+    {% if contact.linkedin %}{% set _ = parts.append(contact.linkedin) %}{% endif %}
+    {% if contact.github %}{% set _ = parts.append(contact.github) %}{% endif %}
+    {{ parts | join(' · ') }}
+{% endif %}
+</div>
+
+{% if summary %}
+<div class="section">
+    <div class="section-title">About</div>
+    <p style="color:#555">{{ summary }}</p>
+</div>
+<hr>
+{% endif %}
+
+{% if experience %}
+<div class="section">
+    <div class="section-title">Experience</div>
+    {% for exp in experience %}
+    <div class="item">
+        <div class="item-title">{{ exp.title | default('') }}</div>
+        <div class="item-meta">{{ exp.company | default('') }}{% if exp.dates %} · {{ exp.dates }}{% endif %}{% if exp.location %} · {{ exp.location }}{% endif %}</div>
+        {% if exp.bullets %}
+        <ul>{% for b in exp.bullets %}<li>{{ b }}</li>{% endfor %}</ul>
+        {% endif %}
+    </div>
+    {% endfor %}
+</div>
+<hr>
+{% endif %}
+
+{% if education %}
+<div class="section">
+    <div class="section-title">Education</div>
+    {% for edu in education %}
+    <div class="item">
+        <div class="item-title">{{ edu.degree | default('') }}</div>
+        <div class="item-meta">{{ edu.school | default('') }}{% if edu.dates %} · {{ edu.dates }}{% endif %}{% if edu.grade %} · {{ edu.grade }}{% endif %}</div>
+    </div>
+    {% endfor %}
+</div>
+<hr>
+{% endif %}
+
+{% if skills %}
+<div class="section">
+    <div class="section-title">Skills</div>
+    {% if skills is mapping %}
+        {% for cat, slist in skills.items() %}
+        {% if slist %}
+        <p>
+            <span style="font-weight:500">{{ cat | replace('_',' ') | title }}:</span>
+            {% if slist is string %}{{ slist }}{% else %}{{ slist | join(', ') }}{% endif %}
+        </p>
+        {% endif %}
+        {% endfor %}
+    {% else %}
+        <p>{{ skills | join(', ') }}</p>
+    {% endif %}
+</div>
+{% endif %}
+
+{% if projects %}
+<hr>
+<div class="section">
+    <div class="section-title">Projects</div>
+    {% for proj in projects %}
+    <div class="item">
+        <div class="item-title">{{ proj.name | default('') }}{% if proj.tech_stack %} <span class="item-meta">— {{ proj.tech_stack }}</span>{% endif %}</div>
+        {% if proj.bullets %}
+        <ul>{% for b in proj.bullets %}<li>{{ b }}</li>{% endfor %}</ul>
+        {% endif %}
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+{% if certifications %}
+<hr>
+<div class="section">
+    <div class="section-title">Certifications</div>
+    {% for cert in certifications %}
+    <div class="item">
+        <div class="item-title">{{ cert.name | default('') }}</div>
+        <div class="item-meta">{{ cert.issuer | default('') }}{% if cert.date %} · {{ cert.date }}{% endif %}</div>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+{% if achievements %}
+<hr>
+<div class="section">
+    <div class="section-title">Achievements</div>
+    <ul>{% for a in achievements %}<li>{{ a }}</li>{% endfor %}</ul>
+</div>
+{% endif %}
+
+</body>
+</html>
