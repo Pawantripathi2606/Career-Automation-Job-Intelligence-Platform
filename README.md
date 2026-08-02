@@ -229,15 +229,6 @@ Operational endpoints:
 - `/docs`
 - `/redoc`
 
-## Deployment Links
-
-Frontend:
-
-- [Streamlit app](https://akshay-kumar-patil-career-portal-frontendapp-gkbra3.streamlit.app/)
-
-Backend:
-
-- [Render API](https://career-portal-cxgd.onrender.com/)
 
 ## Who This Is For
 
